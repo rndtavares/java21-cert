@@ -44,6 +44,12 @@ public class PracticeQuestions {
         practiceQuestions.ioBufferedWriterQuestion();
         practiceQuestions.sequencedCollectionQuestion();
         practiceQuestions.serializationQuestion();
+        practiceQuestions.interruptQuestion();
+        practiceQuestions.instanceofQuestion();
+        practiceQuestions.bitwiseIncrementQuestion();
+        practiceQuestions.garbageCollectionQuestion();
+        practiceQuestions.recordInitializerQuestion();
+        practiceQuestions.consoleTypesQuestion();
 
     }
 
@@ -932,6 +938,138 @@ public class PracticeQuestions {
                     object is created and incremented to 2 when the second object is created, it's a class variable, so the last value will be printed)
                 """);
     }
+
+    void interruptQuestion() {
+        System.out.println("Q - Identify correct statements regarding Java threads");
+        InterruptExample.main(null);
+        System.out.println("""
+                Explanation:
+                    - A thread in any of the waiting states does not consume CPU cycles;
+                    - A thread in any of the waiting states must handle InterruptedException(Enthuware). Calls to sleep(), wait(), and join() require InterruptedException to be caught or declared.
+                    - An InterruptedException is thrown when a thread waiting in sleep(), wait(), or join() is interrupted, and its interrupted status is cleared. NOT a IllegalStateException
+                    - Calling interrupt() on a thread in the WAITING or TIMED_WAITING state may cause it to return to the RUNNABLE state. Calling interrupt() on a thread in the BLOCKED state does not unblock it.
+                    - A virtual thread's priority is always Thread.NORM_PRIORITY (5) and cannot be changed using the setPriority() method.
+                """);
+    }
+
+    void instanceofQuestion() {
+        System.out.println("Q - What will be printed when the following instanceof code is executed?");
+        InstanceOfExample.main(null);
+        System.out.println("""
+                Explanation:
+                     - You can use the pattern variable introduced by one instanceof
+                     expression in the next nested instanceof expression.
+                     - Given Grandfather g = new Son(), the instanceof checks
+                     succeed for Father and Son but fail for Grandson because
+                     the actual object is a Son, not a Grandson.
+                """);
+    }
+
+    void bitwiseIncrementQuestion() {
+        System.out.println("Q - What will be printed when the following code is executed?");
+        BitWiseExample.main(null);
+        System.out.println("""
+                Explanation:
+                    - LINE 1: The bitwise complement operator (~) inverts all bits.
+                    ~i is equivalent to -(i + 1), so j becomes -3.
+                
+                    - LINE 2: The bitwise XOR operator (^) returns 1 for each pair
+                     of different bits. Since j is the complement of i,
+                     i ^ j results in -1.
+                
+                    - LINE 3: The logical OR operator (|) evaluates both operands.
+                    2 < -3 is false, and 2 > -1 is true.
+                    The post-increment operator (k++) increases k to 0
+                    after its original value is used.
+                    Therefore, flag becomes true.
+                
+                    - LINE 4: The expression i+++j is interpreted as (i++) + j.
+                    The original value of i is used before it is incremented to 3.
+                    The pre-decrement operator (--k) decreases k to -1
+                    before its value is used.
+                    Therefore, (2 + (-3)) > -1 evaluates to false.
+                
+                    - Final values: i = 3, j = -3, k = -1, flag = false.
+                
+                    - Output: false -3
+                """);
+    }
+
+    void garbageCollectionQuestion() {
+        System.out.println("Q -  How many instances of the Node class are eligible for garbage collection while the program prints from dump?");
+        GarbageExample.main(null);
+        System.out.println("""
+                Explanation:
+                    - The first object is still reachable through second.next.
+                    - The second object is referenced by second.
+                    - The third object is referenced by third.
+                    - Setting a reference to null does not necessarily make the referenced object eligible for garbage collection.
+                
+                    Answer: 0 objects
+                """);
+    }
+
+    void recordInitializerQuestion() {
+        System.out.println("Q -  Given the following code, what is the result of compiling and executing it?");
+        RecordInicializerExample.main(null);
+        System.out.println("""
+                Explanation:
+                     - A compact constructor can validate and modify its parameters.
+                     - Only the age parameter is modified if its value is negative.
+                     - The name parameter remains unchanged.
+                     - The compiler automatically assigns both parameters to their
+                       corresponding instance fields at the end of the constructor.
+                     - Explicitly assigning this.age or this.name inside a compact
+                       constructor causes a compilation error.
+                """);
+    }
+
+    void consoleTypesQuestion() {
+        System.out.println("Q -  Which three statements about the java.io.Console class are correct?");
+        ConsoleTypeExample.main(null);
+        System.out.println("""
+                A. The Console class converts characters into bytes when writing to the console.
+                B. The writer() method returns a PrintStream object.
+                C. The Console class converts bytes into characters when reading from the console.
+                D. The reader() method returns an InputStream object.
+                E. The writer() method returns a PrintWriter object.
+                F. The Console class uses the same character encoding for reading and writing in all environments.
+                G. The Console class extends the Reader class.
+        """);
+        System.out.println("""
+    Answer: A, C, E.
+
+    Explanation:
+        - A. Correct. The Console class encodes characters into
+          bytes when writing to the console.
+
+        - B. Incorrect. The writer() method returns a PrintWriter,
+          not a PrintStream.
+
+        - C. Correct. The Console class decodes bytes into
+          characters when reading from the console.
+
+        - D. Incorrect. The reader() method returns a Reader,
+          not an InputStream.
+
+        - E. Correct. The writer() method returns a PrintWriter.
+
+        - F. Incorrect. Reading and writing may use different
+          character encodings.
+
+        - G. Incorrect. The Console class directly extends Object
+          and is declared final.
+
+    Key points:
+        - Reading: bytes to characters (decoding).
+        - Writing: characters to bytes (encoding).
+        - Console.reader() returns Reader.
+        - Console.writer() returns PrintWriter.
+        - System.in is an InputStream.
+        - System.out is a PrintStream.
+        - System.err is a PrintStream.
+    """);
+    }
 }
 
 class ConcurrencyAtomicVsVolatile {
@@ -1474,8 +1612,9 @@ class MyClass extends MyBaseClass implements Serializable {
 
 class SerializationExample {
     public static final String DEFAULT_PATH = "src/main/resources/io/practicequestion";
+
     public static void main(String[] args) {
-        MyClass obj1 = new MyClass(1,"Test", 25);
+        MyClass obj1 = new MyClass(1, "Test", 25);
         String filename = DEFAULT_PATH + "/serialized.txt";
 
         // Serialization
@@ -1500,5 +1639,151 @@ class SerializationExample {
             System.out.println("ClassNotFoundException is caught: " + ex.getMessage());
         }
 
+    }
+}
+
+class InterruptExample {
+    public static void main(String[] args) {
+        Object lock = new Object();
+        Thread t = new Thread(() -> {
+            synchronized (lock) {
+                try {
+                    while (true) {
+                        lock.wait();
+                    }
+                } catch (InterruptedException e) {
+                    Thread atual = Thread.currentThread();
+                    System.out.println(atual.getState());      // RUNNABLE
+                    System.out.println(atual.isInterrupted()); // false
+                }
+            }
+        });
+
+        t.start();
+
+        while (t.getState() != Thread.State.WAITING) {
+        }
+
+        System.out.println(t.getState()); // WAITING
+
+        t.interrupt();
+        try {
+            t.join();
+        } catch (InterruptedException e) {
+        }
+    }
+}
+
+class InstanceOfExample {
+    static class Grandfather { }
+    static class Father extends Grandfather { }
+    static class Son extends Father { }
+    static class Grandson extends Son { }
+
+    public static void main(String[] args) {
+        Grandfather g = new Son();
+        if (g instanceof Father f) {
+            if (f instanceof Son s) {
+                if (s instanceof Grandson gs) {
+                    System.out.println("Grandson");
+                } else {
+                    System.out.println("Son");
+                }
+            } else {
+                System.out.println("Father");
+            }
+        } else {
+            System.out.println("Grandfather");
+        }
+    }
+}
+
+class BitWiseExample {
+    public static void main(String[] args) {
+        int i = 2;
+        int j = ~i;                       // LINE 1
+        int k = i ^ j;                    // LINE 2
+
+        boolean flag = i < j | i > k++;   // LINE 3
+
+        if (flag) {
+            flag = i+++j > --k;           // LINE 4
+        }
+
+        System.out.println(flag + " " +j);
+    }
+}
+
+class GarbageExample{
+    record Node(Node next)  {
+        Node (){
+            this(null);
+        }
+        public String dump() {
+            return "from dump";
+        }
+    }
+    public static void main(String[] args) {
+        Node first = new Node();
+        Node second = new Node(first);
+        Node third = new Node();
+        first = null;
+        System.out.println(second.dump());
+    }
+}
+
+class RecordInicializerExample{
+    record Person(String name, int age) {
+        static {
+            System.out.println("Static initializer");
+        }
+        /*{
+            System.out.println("Instance initializer");
+        }*/
+        Person {
+            //this.name = name;
+            if (age < 0) {
+                age = 0;
+            }
+        }
+    }
+    public static void main(String[] args) {
+        Person person = new Person("Duke", -34);
+        System.out.println(person);
+    }
+}
+class ConsoleTypeExample {
+    public static void main(String[] args) {
+        Console console = System.console();
+
+        if (console == null) {
+            System.out.println("Console not available");
+            return;
+        }
+
+        Reader reader = console.reader();
+        PrintWriter writer = console.writer();
+
+        // Standard streams
+        InputStream input = System.in;
+        PrintStream output = System.out;
+        PrintStream error = System.err;
+
+        // Characters to bytes (encoding)
+        writer.println("Enter a character:");
+        writer.flush();
+        try {
+            // Bytes to characters (decoding)
+            int character = reader.read();
+
+            if (character != -1) {
+                writer.println("You entered: " + (char) character);
+                writer.flush();
+            }
+
+
+        } catch (IOException e){
+            System.out.println("Error reading from console: " + e.getMessage());
+        }
     }
 }
