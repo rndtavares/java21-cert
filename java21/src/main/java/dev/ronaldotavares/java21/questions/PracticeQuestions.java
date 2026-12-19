@@ -51,7 +51,6 @@ public class PracticeQuestions {
         practiceQuestions.recordInitializerQuestion();
         practiceQuestions.consoleTypesQuestion();
 
-
     }
 
     void concurrencyAtomicVsVolatileQuestion() {
@@ -104,14 +103,14 @@ public class PracticeQuestions {
     void streamTakeWhileDropWhileQuestion() {
         System.out.println("""
                 Q - What will be printed when the following STREAM code is executed?
-                
+
                     List<Integer> numbers = List.of(1, 2, 3, 4, 6, 7, 8, 9, 11, 12);
-                
+
                     numbers.stream()
                            .takeWhile(n -> n < 20)
                            .dropWhile(n -> n % 5 == 0)
                            .forEach(System.out::print);
-                
+
                 A) 123467891112
                 B) 23467891112
                 C) 1234
@@ -122,16 +121,16 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answer: A.
-                
+
                     The stream source is an ordered list with the values 1, 2, 3, 4, 6, 7, 8, 9, 11, and 12.
-                
+
                     The takeWhile predicate `n -> n < 20` is true for every element, so all numbers continue to the
                     next stage of the pipeline.
-                
+
                     The dropWhile predicate `n -> n % 5 == 0` is false for the first element, 1. Once dropWhile sees
                     the first element that does not match the predicate, it stops dropping and passes that element and
                     the rest of the stream forward. Since none of the numbers is divisible by 5, no element is removed.
-                
+
                     Therefore, forEach receives 1, 2, 3, 4, 6, 7, 8, 9, 11, and 12, and the output is: 123467891112
                 """);
     }
@@ -139,15 +138,15 @@ public class PracticeQuestions {
     void parallelStreamConcatDistinctQuestion() {
         System.out.println("""
                 Q - Identify the correct statement about the following PARALLEL STREAM code.
-                
+
                     Stream<Integer> a1 = Stream.of(1, 5, 3, 1, 4);
                     Stream<Integer> a2 = Stream.of(4, 1, 2);
-                
+
                     Stream.concat(a1, a2)
                           .parallel()
                           .distinct()
                           .forEach(System.out::print);
-                
+
                 A) It prints the distinct values 1, 2, 3, 4, and 5, but their order is unpredictable.
                 B) It always prints 15342.
                 C) It always prints 15314412.
@@ -157,14 +156,14 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answer: A.
-                
+
                     Stream.of creates ordered streams. Stream.concat creates a stream containing all elements from the
                     first stream followed by all elements from the second stream.
-                
+
                     The call to distinct removes duplicate values, so the resulting values are 1, 5, 3, 4, and 2.
                     However, the pipeline is made parallel and the terminal operation is forEach, which does not guarantee
                     encounter order. Therefore, the exact printed order is unpredictable.
-                
+
                     If encounter order were required, forEachOrdered would be the appropriate terminal operation.
                 """);
     }
@@ -187,37 +186,37 @@ public class PracticeQuestions {
     void stringBuilderTextBlockQuestion() {
         System.out.println("""
                 Q - Which of the following are valid expressions to create a String with the value "hello world"?
-                
+
                 A)
                     String s = \"\"\"
                             hello\\
                              world\\
                             \"\"\";
-                
+
                 B)
                     String s = "hello" + new String("world");
-                
+
                 C)
                     String s = "hello".concat(" world");
-                
+
                 D)
                     String s = new StringBuilder("world").insert(0, "hello ").toString();
-                
+
                 E)
                     String s = new StringBuilder("world").append(0, "hello ").toString();
-                
+
                 F)
                     String s = new StringBuilder("world").append("hello ", 0, 6).toString();
-                
+
                 G)
                     String s = new StringBuilder("world").add(0, "hello ").toString();
-                
+
                 H)
                     String s = \"\"\"
                             hello
                             world
                             \"\"\".trim();
-                
+
                 I)
                     String s = \"\"\"
                             hello \\
@@ -228,28 +227,28 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answers: A, C and D.
-                
+
                     A is valid. In a text block, a backslash at the end of a line suppresses the line terminator.
                     Therefore, the two text block lines become a single String with the value "hello world".
-                
+
                     B produces "helloworld", without a space between the two words.
-                
+
                     C produces "hello world" because concat appends the second String exactly as provided.
-                
+
                     D produces "hello world" because StringBuilder.insert(0, "hello ") inserts the text at the beginning
                     of "world".
-                
+
                     E does not compile. StringBuilder.append does not have an overload that receives an int followed by
                     a String.
-                
+
                     F compiles, but it appends the selected portion of "hello " to the end of "world", producing
                     "worldhello ".
-                
+
                     G does not compile because StringBuilder has no add method.
-                
+
                     H produces "hello\\nworld". The trim call removes leading and trailing whitespace, but it does not
                     remove the newline between the two words.
-                
+
                     I produces "hello world\\n" because the first backslash suppresses the newline after "hello ", but
                     there is still a trailing line terminator after "world".
                 """);
@@ -258,14 +257,14 @@ public class PracticeQuestions {
     void arraysCompareMismatchQuestion() {
         System.out.println("""
                 Q - What will be printed when the following ARRAYS code is executed?
-                
+
                     int[] a = { 'h', 'e', 'l' };
                     int[] b = { 'h', 'e', 'l', 'l', 'o' };
-                
+
                     int x = Arrays.compare(a, b);
                     int y = Arrays.mismatch(a, b);
                     System.out.println(x + " " + y);
-                
+
                 A) 1 3
                 B) -1 3
                 C) -2 3
@@ -276,147 +275,147 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answer: C.
-                
+
                     A char value is an integral value, so character literals such as 'h', 'e', and 'l' can be used in
                     an int array initializer.
-                
+
                     Arrays.compare compares the two int arrays lexicographically. The first three elements are equal, and
                     array `a` is a proper prefix of array `b`. Since `a` has two fewer elements, compare returns -2.
-                
+
                     Arrays.mismatch returns the index of the first mismatch. Because the first three elements match and
                     the arrays have different lengths, the first mismatch is at index 3.
-                
+
                     Therefore, the output is: -2 3
                 """);
     }
 
     void virtualThreadsQuestion() {
         System.out.println("""
-                Q - Which of the following statements about virtual threads is TRUE?
-                
-                A) Virtual threads must remain permanently attached to a platform thread.
-                B) Virtual threads are always daemon threads.
-                C) Virtual threads can have their priority changed after creation.
-                D) Virtual threads will keep the JVM alive after the main() method ends.
-                
-                Explanation:
-                A) FALSE - Virtual threads do not remain permanently attached to a platform thread.
-                   They borrow a carrier thread (a type of platform thread) only while they are running.
-                B) TRUE - Virtual threads are always daemon threads.
-                   This means the JVM can exit if only virtual threads are running.
-                C) FALSE - The priority of a virtual thread is always 5 (Thread.NORM_PRIORITY) and cannot be changed.
-                   Calling setPriority() on a virtual thread has no effect.
-                D) FALSE - Since virtual threads are daemon threads, they do not keep the JVM alive.
-                   Only non-daemon threads can prevent the JVM from shutting down after main() finishes.
-                """);
+                            Q - Which of the following statements about virtual threads is TRUE?
+                            
+                            A) Virtual threads must remain permanently attached to a platform thread.
+                            B) Virtual threads are always daemon threads.
+                            C) Virtual threads can have their priority changed after creation.
+                            D) Virtual threads will keep the JVM alive after the main() method ends.
+                            
+                            Explanation:
+                            A) FALSE - Virtual threads do not remain permanently attached to a platform thread.
+                               They borrow a carrier thread (a type of platform thread) only while they are running.
+                            B) TRUE - Virtual threads are always daemon threads.
+                               This means the JVM can exit if only virtual threads are running.
+                            C) FALSE - The priority of a virtual thread is always 5 (Thread.NORM_PRIORITY) and cannot be changed.
+                               Calling setPriority() on a virtual thread has no effect.
+                            D) FALSE - Since virtual threads are daemon threads, they do not keep the JVM alive.
+                               Only non-daemon threads can prevent the JVM from shutting down after main() finishes.
+                            """);
     }
 
     void virtualThreadsWorkStealingPoolQuestion() {
         System.out.println("""
-                Q - Identify correct statements about virtual threads.
-                
-                A) The Executors.newWorkStealingPool() method is used to improve virtual thread performance by reusing threads in a thread pool.
-                B) A virtual thread is a daemon thread by default but it can be made non-daemon by calling setDaemon(false) on it.
-                C) A benefit of virtual threads is that they honor thread prority better than a platform threads.
-                D) A virtual thread can be created by creating an instance of VirtualThread, just like Thread.
-                E) Virtual threads run faster than platform threads.
-                
-                Explanation:
-                Correct answer: A.
-                
-                A) TRUE - Although it is possible to create a large number of virtual threads, there is a limit to
-                   how many of them can actually be executed in parallel. This limit is determined by the number
-                   of processors. Since virtual threads execute on top of platform threads, and platform threads
-                   execute on available processors, it makes sense to use only as many platform threads as there
-                   are processors to optimize the parallelization of virtual threads.
-                   The work-stealing thread pool uses the number of available processors as its target parallelism
-                   level and is therefore considered ideal for executing a large number of virtual threads in this
-                   exam question. It creates a pool of optimum number of platform threads, depending on the
-                   underlying hardware, which are then used to execute virtual threads.
-                
-                B) FALSE - Virtual threads are always daemon threads. Calling setDaemon(false) on them causes an
-                   IllegalArgumentException to be thrown. Calling setDaemon(true) is allowed.
-                
-                C) FALSE - Virtual threads have a fixed thread priority that cannot be changed. It is set to
-                   Thread.NORM_PRIORITY. A call to change its priority using setPriority(int) is ignored, with no
-                   exception thrown, which means virtual threads do not honor thread priority at all.
-                
-                D) FALSE - Virtual threads are instances of java.lang.VirtualThread, but this class is not public
-                   and cannot be referred to directly in Java code. You cannot use new VirtualThread().
-                   Use Thread.Builder start/unstarted methods or Thread.startVirtualThread(Runnable) to create one.
-                
-                E) FALSE - A virtual thread utilizes a platform thread to execute code, so it cannot be faster than
-                   a platform thread.
-                """);
+                            Q - Identify correct statements about virtual threads.
+
+                            A) The Executors.newWorkStealingPool() method is used to improve virtual thread performance by reusing threads in a thread pool.
+                            B) A virtual thread is a daemon thread by default but it can be made non-daemon by calling setDaemon(false) on it.
+                            C) A benefit of virtual threads is that they honor thread prority better than a platform threads.
+                            D) A virtual thread can be created by creating an instance of VirtualThread, just like Thread.
+                            E) Virtual threads run faster than platform threads.
+
+                            Explanation:
+                            Correct answer: A.
+
+                            A) TRUE - Although it is possible to create a large number of virtual threads, there is a limit to
+                               how many of them can actually be executed in parallel. This limit is determined by the number
+                               of processors. Since virtual threads execute on top of platform threads, and platform threads
+                               execute on available processors, it makes sense to use only as many platform threads as there
+                               are processors to optimize the parallelization of virtual threads.
+                               The work-stealing thread pool uses the number of available processors as its target parallelism
+                               level and is therefore considered ideal for executing a large number of virtual threads in this
+                               exam question. It creates a pool of optimum number of platform threads, depending on the
+                               underlying hardware, which are then used to execute virtual threads.
+
+                            B) FALSE - Virtual threads are always daemon threads. Calling setDaemon(false) on them causes an
+                               IllegalArgumentException to be thrown. Calling setDaemon(true) is allowed.
+
+                            C) FALSE - Virtual threads have a fixed thread priority that cannot be changed. It is set to
+                               Thread.NORM_PRIORITY. A call to change its priority using setPriority(int) is ignored, with no
+                               exception thrown, which means virtual threads do not honor thread priority at all.
+
+                            D) FALSE - Virtual threads are instances of java.lang.VirtualThread, but this class is not public
+                               and cannot be referred to directly in Java code. You cannot use new VirtualThread().
+                               Use Thread.Builder start/unstarted methods or Thread.startVirtualThread(Runnable) to create one.
+
+                            E) FALSE - A virtual thread utilizes a platform thread to execute code, so it cannot be faster than
+                               a platform thread.
+                            """);
     }
 
-    void moduleVisibilityQuestion() {
+    void moduleVisibilityQuestion(){
         System.out.println("""
-                Q - Which THREE of the following statements about module visibility are TRUE?
+                            Q - Which THREE of the following statements about module visibility are TRUE?
+                            
+                            A) A named module on the module path can read from JARs on the classpath.
+                            B) An automatic module exports all its packages to named and automatic modules.
+                            C) An unnamed module can read from any module on the module path.
+                            D) A JAR with a module-info.java file on the classpath is treated as a named module.
+                            E) An unnamed module exports no packages to named modules.
+                            F) An automatic module must have a module-info.java file in its JAR.
                 
-                A) A named module on the module path can read from JARs on the classpath.
-                B) An automatic module exports all its packages to named and automatic modules.
-                C) An unnamed module can read from any module on the module path.
-                D) A JAR with a module-info.java file on the classpath is treated as a named module.
-                E) An unnamed module exports no packages to named modules.
-                F) An automatic module must have a module-info.java file in its JAR.
+                            Explanation:
+                            A) FALSE - Named modules on the module path CANNOT read from the classpath.
+                               Only unnamed modules (on the classpath) can access both classpath and module path.
                 
-                Explanation:
-                A) FALSE - Named modules on the module path CANNOT read from the classpath.
-                   Only unnamed modules (on the classpath) can access both classpath and module path.
+                            B) TRUE - Automatic modules export ALL packages automatically to both named and automatic modules.
+                               They behave as if all packages were declared 'exports' in a module-info.java file.
                 
-                B) TRUE - Automatic modules export ALL packages automatically to both named and automatic modules.
-                   They behave as if all packages were declared 'exports' in a module-info.java file.
+                            C) TRUE - Unnamed modules can read from any JARs on the classpath OR module path.
+                               They have wide visibility, though they export nothing to named modules.
                 
-                C) TRUE - Unnamed modules can read from any JARs on the classpath OR module path.
-                   They have wide visibility, though they export nothing to named modules.
+                            D) FALSE - A JAR with a module-info.java file placed on the classpath is NOT treated as a named module.
+                               It is treated as an unnamed module, and the module-info.java is ignored.
                 
-                D) FALSE - A JAR with a module-info.java file placed on the classpath is NOT treated as a named module.
-                   It is treated as an unnamed module, and the module-info.java is ignored.
+                            E) TRUE - An unnamed module exports NO packages to named modules.
+                               This means named modules cannot access code from unnamed modules.
                 
-                E) TRUE - An unnamed module exports NO packages to named modules.
-                   This means named modules cannot access code from unnamed modules.
+                            F) FALSE - Automatic modules DO NOT have a module-info.java file.
+                               That’s what makes them 'automatic'. Their module name is inferred by the JAR name or manifest.
                 
-                F) FALSE - Automatic modules DO NOT have a module-info.java file.
-                   That’s what makes them 'automatic'. Their module name is inferred by the JAR name or manifest.
-                
-                Correct answers: B, C and E.
-                """);
+                            Correct answers: B, C and E.
+                            """);
     }
 
     void jdepsClassPathQuestion() {
         System.out.println("""
-                Q - Your application uses one modular jar (a.jar), which, in turn, uses one non-modular jar (b.jar).
-                Which of the following commands will cause jdeps to include the non-modular jar in its analysis?
-                
-                A) jdeps --module-path lib\\a.jar; -classpath lib\\b.jar
-                B) jdeps --module-path lib\\a.jar; lib\\b.jar
-                C) jdeps --class-path lib\\a.jar; lib\\b.jar
-                D) jdeps -cp lib\\b.jar lib\\a.jar
-                E) jdeps -cp lib\\b.jar;lib\\a.jar
-                
-                Explanation:
-                Correct answer: C.
-                
-                jdeps can analyze one or more target class files, directories, or jar files. If the target depends
-                on a module, that module must be supplied on the module path. If the target depends on a
-                non-modular jar or class, that dependency must be supplied on the class path.
-                
-                A) FALSE - This is invalid usage. After specifying options, jdeps still needs a target file to analyze.
-                
-                B) FALSE - If a.jar is placed on the module path, jdeps tries to build the module graph. Since a.jar
-                   requires b.jar, and b.jar is not on the module path, jdeps reports that the required module is
-                   not found.
-                
-                C) TRUE - This command gives jdeps a class path and a target jar to analyze. The -cp, -classpath,
-                   and --class-path options are equivalent.
-                
-                D) FALSE - The problem says a.jar uses b.jar. Since a.jar is modular, it cannot read b.jar from the
-                   class path as an unnamed-module dependency. b.jar would need to be on the module path as an
-                   automatic module when analyzing a.jar as a module.
-                
-                E) FALSE - A target path is required separately from the class path option.
-                """);
+                            Q - Your application uses one modular jar (a.jar), which, in turn, uses one non-modular jar (b.jar).
+                            Which of the following commands will cause jdeps to include the non-modular jar in its analysis?
+
+                            A) jdeps --module-path lib\\a.jar; -classpath lib\\b.jar
+                            B) jdeps --module-path lib\\a.jar; lib\\b.jar
+                            C) jdeps --class-path lib\\a.jar; lib\\b.jar
+                            D) jdeps -cp lib\\b.jar lib\\a.jar
+                            E) jdeps -cp lib\\b.jar;lib\\a.jar
+
+                            Explanation:
+                            Correct answer: C.
+
+                            jdeps can analyze one or more target class files, directories, or jar files. If the target depends
+                            on a module, that module must be supplied on the module path. If the target depends on a
+                            non-modular jar or class, that dependency must be supplied on the class path.
+
+                            A) FALSE - This is invalid usage. After specifying options, jdeps still needs a target file to analyze.
+
+                            B) FALSE - If a.jar is placed on the module path, jdeps tries to build the module graph. Since a.jar
+                               requires b.jar, and b.jar is not on the module path, jdeps reports that the required module is
+                               not found.
+
+                            C) TRUE - This command gives jdeps a class path and a target jar to analyze. The -cp, -classpath,
+                               and --class-path options are equivalent.
+
+                            D) FALSE - The problem says a.jar uses b.jar. Since a.jar is modular, it cannot read b.jar from the
+                               class path as an unnamed-module dependency. b.jar would need to be on the module path as an
+                               automatic module when analyzing a.jar as a module.
+
+                            E) FALSE - A target path is required separately from the class path option.
+                            """);
     }
 
     void nestedLoopQuestion() {
@@ -439,9 +438,9 @@ public class PracticeQuestions {
         System.out.println("Q - What will be printed when the following TRY WITH RESOURCES code is executed?");
         try {
             TryWithResources.main(null);
-        } catch (Exception e) {
+        } catch (Exception e){
             System.out.println(e);
-            for (Throwable suppressed : e.getSuppressed()) {
+            for(Throwable suppressed : e.getSuppressed()) {
                 System.out.println("Suppressed: " + suppressed);
             }
         }
@@ -475,7 +474,7 @@ public class PracticeQuestions {
     void objectInitializationOrderQuestion() {
         System.out.println("""
                 Q - What will the following OBJECT INITIALIZATION code print?
-                
+
                 class InitTest {
                    public InitTest() {
                       s1 = sM1("1");
@@ -497,7 +496,7 @@ public class PracticeQuestions {
                       return s;
                    }
                 }
-                
+
                 A) The program will not compile.
                 B) It will print: a b c 2 3 4 1
                 C) It will print: 2 3 4 1 a b c
@@ -508,21 +507,21 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answer: B.
-                
+
                     Static fields and static initializer blocks run first, in the exact order in which they appear in the class.
                     Therefore, these lines run before any object is created:
                     - static String s1 = sM1("a");
                     - static { s1 = sM1("b"); }
                     - static String s2 = sM1("c");
-                
+
                     After the class is initialized, main creates a new InitTest object. Instance fields and instance initializer
                     blocks run next, also in the exact order in which they appear in the class:
                     - String s3 = sM1("2");
                     - instance initializer block: s1 = sM1("3");
                     - String s4 = sM1("4");
-                
+
                     Finally, the constructor body runs and calls sM1("1").
-                
+
                     The output is: a b c 2 3 4 1
                 """);
     }
@@ -530,29 +529,29 @@ public class PracticeQuestions {
     void localVariableTypeInferenceValidityQuestion() {
         System.out.println("""
                 Q - Consider the following code appearing in a file named TestClass.java. Which lines are valid?
-                
+
                 class Test { }  // 1
-                
+
                 public class TestClass {
-                
+
                    var v1; // 2
-                
+
                    public int main(String[] args) { // 3
-                
+
                        var v2; // 4
-                
+
                        double x = 10, double y;  // 5
-                
+
                        var v3 = null; // 6
-                
+
                        for (var k = 0; k < x; k++) { } // 7
-                
+
                        Float params[][] = {1.1f, 1.2f, 3.2f};  // 8
-                
+
                        return 0;
                    }
                 }
-                
+
                 A) // 1
                 B) // 2
                 C) // 3
@@ -561,28 +560,28 @@ public class PracticeQuestions {
                 F) // 6
                 G) // 7
                 H) // 8
-                
+
                 Explanation:
                     Correct answers: A, C and G.
-                
+
                     A) TRUE - `class Test { }` is a valid class declaration.
-                
+
                     B) FALSE - `var` cannot be used for instance fields. Local variable type inference is allowed only
                        in local contexts, such as inside methods, constructors, initializers, and for-loop declarations.
-                
+
                     C) TRUE - `public int main(String[] args)` is a valid method declaration. It is not the standard
                        JVM entry point because it returns int instead of void, but it is still a valid method.
-                
+
                     D) FALSE - A `var` local variable declaration must have an initializer. Without an initializer, the
                        compiler cannot infer the type.
-                
+
                     E) FALSE - `double x = 10, double y;` is syntactically invalid. It should be either
                        `double x = 10; double y;` or `double x = 10, y;`.
-                
+
                     F) FALSE - `var v3 = null;` is invalid because the compiler cannot infer a type from null alone.
-                
+
                     G) TRUE - `var` can be used in a for-loop declaration, so `for (var k = 0; k < x; k++)` is valid.
-                
+
                     H) FALSE - `params` is declared as a two-dimensional Float array, but the initializer is a
                        one-dimensional array. `Float[] params = {1.1f, 1.2f, 3.2f};` would be valid.
                 """);
@@ -606,7 +605,7 @@ public class PracticeQuestions {
         System.out.println("""
                 Q - Given the following overloaded methods, which option inserted at // INSERT CODE HERE
                 will produce the output: 10.0 10 10?
-                
+
                 class MeanTest {
                     int mean(int i, String s) {
                         return (Integer.parseInt(s) + i) / 2;
@@ -623,30 +622,30 @@ public class PracticeQuestions {
                     float mean(int i) {
                         return i / 1.0f;
                     }
-                
+
                     public static void main(String[] args) {
                         MeanTest ot = new MeanTest();
                         var a = "10";
                         var b = ot.mean(a);
-                
+
                         // INSERT CODE HERE
-                
+
                         System.out.println(c + " " + d + " " + e);
                     }
                 }
-                
+
                 A) var c = ot.mean(Math.round(b));
                    var d = ot.mean(Math.round(c), a);
                    var e = ot.mean(d, d);
-                
+
                 B) var c = ot.mean(Math.round(b), a);
                    var d = ot.mean(Math.round(c));
                    var e = ot.mean(c, c);
-                
+
                 C) var c = ot.mean(Math.round(b), Math.round(b));
                    var d = ot.mean(c, c);
                    var e = ot.mean(Math.round(b), a);
-                
+
                 D) var c = ot.mean(Math.round(b));
                    var d = ot.mean(Math.round(c), a);
                    var e = ot.mean(d, a);
@@ -655,18 +654,18 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answer: D.
-                
+
                     `var a = "10"` makes `a` a String. Therefore, `ot.mean(a)` invokes mean(String),
                     which returns a float value: 10.0f. This means `b` is inferred as float.
-                
+
                     Math.round(float) returns int, while Math.round(double) returns long. Since b is float,
                     Math.round(b) returns int.
-                
+
                     In option D:
                     - c = ot.mean(Math.round(b)) calls mean(int), returning float 10.0.
                     - d = ot.mean(Math.round(c), a) calls mean(int, String), returning int 10.
                     - e = ot.mean(d, a) also calls mean(int, String), returning int 10.
-                
+
                     A compiles but prints: 10.0 10 10.0
                     B compiles but prints: 10 10.0 10.0
                     C does not compile because c is double after calling mean(int, int), and there is no mean(double, double).
@@ -677,24 +676,24 @@ public class PracticeQuestions {
         System.out.println("Q - What will be printed when the following SWITCH code is executed?");
         SwitchPatternMatching.main(null);
         System.out.println("""
-                Explanation:
-                    The code defines a class SwitchPatternMatching with methods that uses switch expression and statement pattern matching.
-                    The switch checks the type of the input object and performs different actions based on the type.
-                    - If the input is null, it returns "wrong date".
-                    - If the input is a LocalDate object and is in the future, it returns "future".
-                    - If the input is a LocalDate object and is in the past, it returns "past".
-                    - If the input is a LocalDate object and is equal to today, it returns "today".
-                    - Otherwise, it returns "wrong date".
-                    The main method calls switchExpressionPatternMatching and switchStatementPatternMatching methods 
-                    with different inputs and prints the results.
-                """);
+            Explanation:
+                The code defines a class SwitchPatternMatching with methods that uses switch expression and statement pattern matching.
+                The switch checks the type of the input object and performs different actions based on the type.
+                - If the input is null, it returns "wrong date".
+                - If the input is a LocalDate object and is in the future, it returns "future".
+                - If the input is a LocalDate object and is in the past, it returns "past".
+                - If the input is a LocalDate object and is equal to today, it returns "today".
+                - Otherwise, it returns "wrong date".
+                The main method calls switchExpressionPatternMatching and switchStatementPatternMatching methods 
+                with different inputs and prints the results.
+            """);
     }
 
     void buildingEqualsPatternMatchingQuestion() {
         System.out.println("""
                 Q - Given Hospital and Hotel as permitted subclasses of Building, which Building definitions
                 would make the program print: false true false?
-                
+
                 class Hospital extends Building {
                     String type;
                     Hospital(String name, String type) {
@@ -703,7 +702,7 @@ public class PracticeQuestions {
                     }
                     String type() { return type; }
                 }
-                
+
                 class Hotel extends Building {
                     String type;
                     Hotel(String name, String type) {
@@ -712,12 +711,12 @@ public class PracticeQuestions {
                     }
                     String type() { return type; }
                 }
-                
+
                 Building b1 = new Hospital("Unique", "commercial");
                 Building b2 = new Hotel("Unique", "commercial");
                 Building b3 = new Hotel("Unique", "commercial");
                 System.out.print(b1.equals(b2) + " " + b2.equals(b3) + " " + b3.equals(null));
-                
+
                 A) sealed abstract Building with abstract type(), and equals() using switch patterns for Hospital and Hotel.
                 B) sealed abstract Building with abstract type(), and equals() using:
                    o instanceof Building b
@@ -731,21 +730,21 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answers: B and C.
-                
+
                     B is valid because `o instanceof Building b` is false for null, so b3.equals(null) returns false.
                     It also compares runtime classes with getClass(), making Hospital vs Hotel false and Hotel vs Hotel true.
                     The example uses the same string literal "commercial", so the `==` comparison between the two Hotel type
                     references evaluates to true.
-                
+
                     C is also valid, although it is a poor logical equals() implementation. It returns true only when both
                     objects are Hotel instances and their type values are equal. Therefore:
                     - Hospital compared with Hotel returns false.
                     - Hotel compared with Hotel returns true.
                     - Hotel compared with null returns false because `null instanceof Hotel` is false.
-                
+
                     A is not correct because it compares only the type value for Hospital and Hotel cases, so Hospital and
                     Hotel with the same type would be considered equal.
-                
+
                     D does not compile because Building does not declare type(), but equals() tries to call this.type().
                     The compiler checks the declared type of `this`, which is Building.
                 """);
@@ -754,7 +753,7 @@ public class PracticeQuestions {
     void jImageQuestion() {
         System.out.println("""
                 Q - Which of the following can be stored in a JImage file?
-                
+
                 A) Compiled Java class files (.class files)
                 B) Resource files (.properties, .txt, etc.)
                 C) Native libraries (.dll, .so, .dylib)
@@ -762,13 +761,13 @@ public class PracticeQuestions {
                 """);
 
         System.out.println("""
-                Explanation:
-                A) True - Compiled Java class files (.class files) can be stored in a JImage file.
-                B) True - Resource files (.properties, .txt, etc.) can be stored in a JImage file.
-                C) False - Native libraries (.dll, .so, .dylib) cannot be directly stored in a JImage file. 
-                JImage is primarily for Java class files and resource files.
-                Correct answer: A and B
-                """);
+                            Explanation:
+                            A) True - Compiled Java class files (.class files) can be stored in a JImage file.
+                            B) True - Resource files (.properties, .txt, etc.) can be stored in a JImage file.
+                            C) False - Native libraries (.dll, .so, .dylib) cannot be directly stored in a JImage file. 
+                            JImage is primarily for Java class files and resource files.
+                            Correct answer: A and B
+                            """);
 
         System.out.println("""
                 JImage is a tool and file format in Java used for storing the modular runtime image. 
@@ -781,46 +780,46 @@ public class PracticeQuestions {
     void consoleQuestion() {
         System.out.println("""
                 Q - Given the following CONSOLE code, which statements are correct? Select TWO.
-                
+
                     import java.io.Console;
-                
+
                     public class ConsoleQuestion {
                         public static void main(String[] args) {
                             Console c = System.console();
-                
+
                             String user = c.readLine("User: %d", "duke");
                             char[] password = c.readPassword("Password: ");
-                
+
                             System.out.println(user + " " + password.length);
                         }
                     }
-                
+
                 A) If the JVM is not connected to a console, `System.console()` returns null, and this code may throw
                    a NullPointerException.
-                
+
                 B) The call to `readLine("User: %d", "duke")` may throw an IllegalFormatException.
-                
+
                 C) The call to `readPassword("Password: ")` returns a String.
-                
+
                 D) The call to `readPassword("Password: ")` must be handled with a catch block for IOException.
-                
+
                 E) If a console is available, `readLine()` never returns null.
                 """);
         System.out.println("""
                 Explanation:
                     Correct answers: A and B.
-                
+
                     A) TRUE - `System.console()` may return null when the JVM is not attached to an interactive console,
                        for example when running from many IDEs or build tools. In that case, calling an instance method on
                        `c` may throw NullPointerException.
-                
+
                     B) TRUE - The formatted Console methods use format strings. The `%d` conversion expects a numeric
                        argument, but `"duke"` is a String, so an IllegalFormatException subtype may be thrown.
-                
+
                     C) FALSE - `readPassword(String, Object...)` returns a char[], not a String.
-                
+
                     D) FALSE - Console methods do not declare IOException, so this code is not required to catch it.
-                
+
                     E) FALSE - `readLine()` may return null if an end-of-input condition is reached.
                 """);
     }
@@ -828,29 +827,29 @@ public class PracticeQuestions {
     void pathResolveRelativizeQuestion() {
         System.out.println("""
                 Q - What will be printed when the following PATH code is executed?
-                
+
                     Path p1 = Path.of("projects/./java/../src");
                     Path p2 = Path.of("resources/messages.txt");
-                
+
                     System.out.println(p1.resolve(p2));
                     p1.normalize();
                     System.out.println(p1.relativize(p2));
-                
+
                 A)
                     projects/src/resources/messages.txt
                     ../resources/messages.txt
-                
+
                 B)
                     projects/./java/../src/resources/messages.txt
                     ../../resources/messages.txt
-                
+
                 C)
                     projects/./java/../src/resources/messages.txt
                     ../../../resources/messages.txt
-                
+
                 D)
                     An IllegalArgumentException is thrown.
-                
+
                 E)
                     projects/src/resources/messages.txt
                     ../../resources/messages.txt
@@ -859,18 +858,18 @@ public class PracticeQuestions {
         System.out.println("""
                 Explanation:
                     Correct answer: B.
-                
+
                     `Path` objects are immutable. The call to `p1.normalize()` returns a normalized Path, but because the
                     return value is not assigned to any reference, `p1` still refers to `projects/./java/../src`.
-                
+
                     Both paths are relative, so `relativize()` is valid. The `resolve()` method does not normalize the result;
                     it appends the second relative path to the unchanged first path. Therefore, the first line keeps the `.`
                     and `..` segments: `projects/./java/../src/resources/messages.txt`.
-                
+
                     The `relativize()` method calculates a path from `projects/./java/../src` to `resources/messages.txt`.
                     The `.` segment does not add a name, and the `java/..` pair cancels out while calculating the relative
                     path. This leaves two name elements to move up from, producing `../../resources/messages.txt`.
-                
+
                     Option E would be tempting if `p1.normalize()` changed p1 in place, but it does not.
                 """);
     }
@@ -1072,7 +1071,6 @@ public class PracticeQuestions {
     """);
     }
 }
-
 
 class ConcurrencyAtomicVsVolatile {
     static AtomicInteger atomicCounter = new AtomicInteger(0);
@@ -1628,7 +1626,7 @@ class SerializationExample {
             System.out.println("IOException is caught: " + ex.getMessage());
         }
 
-        MyClass obj2 = new MyClass(2, "New Test", 50);
+        MyClass obj2 = new MyClass(2,"New Test", 50);
         // Deserialization
         MyClass deserializedObj = null;
         try (FileInputStream file = new FileInputStream(filename);
